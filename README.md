@@ -21,7 +21,7 @@ Skills are loaded when a task matches, so the structure decides what the model a
 | Routing | `SKILL.md` | decision table, flow, self-check, hard rules | every time |
 | Contract | `references/core/` | caption writing, sampling, negatives, in-image text, Layout | first run, then as needed |
 | Creative | `references/creative/` | mode choice, concept mechanisms, elimination checks, execution budget | open-ended briefs |
-| Direction | `references/direction/` | directing brief, 2–5 decision cap, constraint priority, task profiles, poster layout | concept settled |
+| Direction | `references/direction/` | composition decision (screen type, subject scale, conflict), directing brief, 2–5 decision cap, task profiles, poster layout | most requests, before craft |
 | Style | `references/styles/` | photoreal / anime / hybrid, each channel's own decisions only | one at a time |
 | Craft | `references/craft/` | camera, composition, aesthetics — style-agnostic | looked up per entry |
 | Diagnostics | `references/diagnostics/` | symptom tables, sources and evidence levels | when something breaks |
@@ -80,6 +80,7 @@ references/
 ├── creative/
 │   └── concept.md                  brief-first concept design: modes, intensity, mechanisms, budget
 ├── direction/
+│   ├── compose.md                  composition decision: screen type, subject scale, conflict detection
 │   ├── brief.md                    directing brief: six questions, 2–5 decision cap, task profiles
 │   └── poster.md                   poster hierarchy, safe title zone, reading path, type-image relation
 ├── styles/

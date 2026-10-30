@@ -29,3 +29,7 @@
 - 影响文件：`SKILL.md`（路由、流程、自检 12–13）、新增 `references/direction/brief.md`、新增 `references/direction/poster.md`、`references/creative/concept.md`、`references/diagnostics/sources.md`（一次只改 1–2 个变量）、两份 README、`CHANGELOG.md`
 - 不改动 `craft/` 任何表格。
 - 待验证：决策上限与优先级排序均为经验判断，未做对照；验证时基线取「只有概念层」的提示词。
+
+## 变更
+
+2026-10-30：新增 `references/direction/compose.md`（构图决策：画面类型、主体尺度、冲突检测）。本 ADR 第 1 条「两份薄文件」随之失效，导演层现为三份；`brief.md` 的六问从流程第 4 步降为构图定下后的复核。依据是一次十三轮同 seed 试错与三轮盲评：失败集中在「选错了画面类型后反复优化细节」，而不是缺少技法条目。

@@ -21,7 +21,7 @@ skill 在任务命中时才被加载，所以结构直接决定模型实际读�
 | 路由 | `SKILL.md` | 判据表、流程、自检、红线 | 每次 |
 | 契约 | `references/core/` | caption 写法、采样、负面词、图内文字、Layout | 首次 + 按需 |
 | 创意 | `references/creative/` | 模式判定、创意机制、淘汰判据、执行预算 | 开放式需求 |
-| 导演 | `references/direction/` | 导演简报、2–5 项上限、约束优先级、任务档案、海报版式 | 概念定下后 |
+| 导演 | `references/direction/` | 构图决策（画面类型、主体尺度、冲突检测）、导演简报、2–5 项上限、任务档案、海报版式 | 多数需求，查技法之前 |
 | 风格 | `references/styles/` | 写实 / 二次元 / 混合，只写该通道独有的决定 | 一次只读一个 |
 | 技法 | `references/craft/` | 镜头、构图、美学——与画风无关 | 按条目查 |
 | 诊断 | `references/diagnostics/` | 症状排查、出处与证据等级 | 出错或要溯源时 |
@@ -79,6 +79,7 @@ references/
 ├── creative/
 │   └── concept.md                  先定概念：模式、强度、创意机制、执行预算
 ├── direction/
+│   ├── compose.md                  构图决策：画面类型、主体尺度、冲突检测
 │   ├── brief.md                    导演简报：六问、2–5 项上限、任务档案
 │   └── poster.md                   海报层级、标题安全区、阅读路径、图文关系
 ├── styles/
