@@ -3,12 +3,12 @@
 > 本文件里关于「模型会怎样」的效果断言，除已标注者外，均为未经对照实验的工作经验（证据分级见 `diagnostics/sources.md`）。
 
 ## 1. 何时走这条
-动漫插画、TV 动画截帧、Galgame CG、漫画、轻小说封面、二次元海报、角色设定图、Q 版。关键前提：**主体描述保持「画风中立」**——不写毛孔、闪光灯、胶片颗粒、真实皮肤；一旦出现写实质感词，后面再怎么写画种词也拉不回来。
+动漫插画、TV 动画截帧、Galgame CG、漫画、轻小说封面、二次元海报、角色设定图、Q 版。按画种和景别描写轮廓、色片或笔触。毛孔等摄影细节会带入写实感，用户指定的复古放映颗粒或纸纹可照意图保留。
 
 ## 2. 通道一：画种与技法词
-在正面提示词**开头**放一组画种/年代/技法词，能直接切换整张图的美术方向。选一组，不要跨组混搭。
+写明用户指定的画种，挑能体现它的造型特征。把线条、色片或笔触落实到具体区域，主体和背景可采用不同的边缘处理，共用一套光色关系。表中的删改只适用于该画法覆盖的区域。赛璐璐角色可以保留硬边色片，同时让手绘背景用笔触或柔和过渡。
 
-| 风格 | 开头词组 | 必须同时做的删改 |
+| 风格 | 画种词示例 | 该画法区域的检查项 |
 | :--- | :--- | :--- |
 | 90s 复古赛璐璐 OVA | `1990s (style), retro artstyle, anime screencap, cel shading, hand-painted cel animation, VHS color bleed` | 删掉 `painterly, painterly gouache, soft blending` |
 | 黑白漫画网点 | `manga page, monochrome, greyscale, screentones, inked lineart, bold black ink outlines, pen crosshatching` | **删掉正文所有具体颜色词**（`red, silver, navy`…），否则会变局部留色漫画 |
@@ -22,12 +22,12 @@
 | 无描边粉彩 | `lineless anime illustration, soft oil pastel on rough paper, no black outlines, grainy chalk texture` | 删掉 `lineart, ink` |
 | 水墨重彩 | `Chinese wild ink and wash painting, expressive dry-brush sumi calligraphy outlines with flying-white texture, splashed black ink mixed with traditional mineral pigments of cinnabar red and indigo on coarse yellowed xuan paper` | 删掉 `flat color, vector art, glossy, airbrush` |
 
-「必须同时做的删改」一列依据画种常识整理，【推断】，未在本模型验证。
+检查项来自画种常识，【推断】，未在本模型验证。保留用户指定的区域分工和颜色，负面词按全画共同排除的效果来选。
 
-`[Q,R]` 画种词属于「开头词组」，两档都生效；但档 R 下笔触类细节（网点、像素格）更容易糊。
+`[Q,R]` 两档都可用画种词。档 R 下笔触类细节（网点、像素格）更容易糊。
 
 ## 3. 通道二：用版式容器反推画风
-写出容器 + 容器里的文字，带出对应的整体画风。
+用户需要对话框、字幕或卡面时，写清容器的位置及指定文字。单张动画截帧可用取景、线条和色片交代画种。
 
 | 目标画风 | 开头 | 结尾的容器句 |
 | :--- | :--- | :--- |
@@ -38,13 +38,10 @@
 
 ## 4. 通道三：配色
 - Layout 的 `summary.palette` / `items[].palette` 是字符串数组，见上游 prompt-enhancer 的编译脚本；`USERGUIDE` 未记载，是否接受 HEX、效果如何均【未验证】。Layout 本身不稳定（见 `core/layout.md`）。
-- **降级做法**：用自然语言写色盘，比给 HEX 更稳——3~4 个色名 + 明度饱和度形容词（`muted, low-saturation, dusty, deep`），**删掉正文里与之冲突的具体颜色词**，收尾留一句 `dominated strictly by this palette`：
-```text
-Muted, sophisticated low-saturation palette of dusty blue, warm cream and desaturated terracotta.
-```
+- caption 里先保留指定色，再写颜色所在的形状、面积和相邻明度。需要限色时，用自然语言说明哪种颜色铺成背景、哪种留在焦点，以及哪里需要低彩度或简化。
 
 ## 5. 完成度：主次分级
-二次元最容易出两种废图：**半成品草稿**（笔触松到脸上）和**塑料页游立绘**（全图过度锐化）。把「精修」和「松弛」分配到不同部位，四段骨架可直接抄、替换方括号，**默认用自然换行分段**：
+把清楚的边缘和细节留给当前焦点。环境里的小人物先保住轮廓、姿态和指定色。下面是一例原创角色半身像，展示脸、衣料和背景如何分配细节。按题目选择造型，用自然换行分段：
 ```text
 [画师触发词，无则整行删除]
 High-taste 2D digital painting with selective focus: finely rendered luminous facial features and delicate hair strands, contrasted against expressive breathable painterly gouache brushwork on the clothing and a softly blurred background. Muted low-saturation palette of [2~3 色名]. Zero rough sketch lines.
@@ -54,16 +51,16 @@ She wears [服装，加 clean matte fabric blocks, without gaudy patterns], set 
 ```
 可选：给每段套 `<|style_and_aesthetic|>…<|/style_and_aesthetic|>` 这类闭合标签（段名自拟）。这是**社区写法**，不在官方文档里；用之前自己 A/B 一次，判据：同一 seed 下脸是否更稳、特征是否串味。
 
-四段骨架的三条规则：
+原创角色需要调整细节时，可按画面目标取用：
 1. **不要往衣服上加复杂花纹**：`golden floral embroidery` 会分走注意力，写 `without gaudy embroidery, plain matte borders`，大色块更干净。
 2. **发髻/丸子头写「微松」**：`neat round twin buns` → 两个黑球；`slightly loose round buns with airy translucent wisps` → 有层次的头发。
 3. **眼睛不写 `jewel-like, sparkling, ultra detailed`**：会触发大头大眼的幼态脸型，写 `luminous, water-clear eyes with soft highlights`。
 
 ## 6. 主体控制
-- 年龄同样要双向排除（见 `styles/photo.md` §5.1），只是把词换成二次元口径：`neither a big-headed 10-year-old child nor a mature 20-year-old woman`。
-- 脸靠**三个锚点**：`softly tapered chin`、`slender neck`、`half-lidded, languid`。
-- 头发同理：`slightly loose`、`airy translucent wisps`、`loose flyaway strands` 是这个通道的通用补丁。
-- 手：`relaxed hands with five distinct fingers, natural knuckles`；手部是二次元最先崩的部位。
+
+- **已有角色**：保留作品名和角色名。按用户指定的版本、参考图或能确认的原作特征写可见的辨识点。**用户没指定换装时一律保留经典服饰**，不因居家、雨天、季节或画面气质另配一套，也不用「便服」「居家服」这类概括词代替。发型与服装同属识别点，同样按经典造型写，不自行发明。若用户指定换装，写清新服装和保留的其余辨识点。
+- **日常动作**：先写活动和时点，再逐人写位置、动作以及手里拿的东西。食物有辨识要求时，保留名称，再补当前景别可见的轮廓或截面，例如油豆腐可以写成一块带薄炸皮、缺角露出浅色多孔内里的方片。要表现正在吃，就把咬的接触写出来。共享桌面取能同时看到脸、手和各自食物的角度。题目委托营造气氛时，可用环境光或一个动作自然带出的表情来表现。
+- **原创角色**：按题目选脸型、发型和体态；上面的半身像模板只是一个造型示例。手参与表演时，优先写手如何握住道具、靠近或接触哪里。
 
 ## 7. 画师与 LoRA
 - **tag 串形式**里有 Artist 位：`Quality -> Score -> Meta -> Year -> Character -> Series -> Artist -> General`，官方示例用了 `@foo bar` 这种写法。
@@ -80,7 +77,7 @@ Medium close-up of a slender 17-year-old girl with balanced facial proportions, 
 Her silky dark-chestnut hair is pulled into slightly loose low twin buns with airy translucent wisps of bangs across her forehead; one hand rests on the collar of her coat.
 She wears a plain matte navy wool coat with clean fabric blocks and no gaudy patterns, against a softly out-of-focus snow-covered courtyard at dusk.
 ```
-负面用 `negative.md` 的 L0 + L1 + 二次元 L2 + `oversized head, big round babyface, short stubby neck, wide-open staring eyes, flat chest, plastic skin, oversaturated neon colors, gaudy gold embroidery, thick black outlines`。
+负面从 L0 起步。若成图有塑料光泽，可试 `glossy plastic skin`。保留示例指定的柔焦背景。
 
 ### 母版 E：TV 动画截帧（快档，档 R 或 Q）
 ```text
@@ -91,9 +88,8 @@ At the bottom center, crisp yellow subtitle text with a black outline reading "�
 ```
 
 ## 9. 这条通道的专有坑
-- **写实词残留**：`microscopic pores, camera flash, film grain, unretouched` 任一残留都会把画面推回照片，必须全删；**黑白漫画不删颜色词** → 局部留色。
+- **写实词残留**：检查 `microscopic pores, camera flash, film grain, unretouched` 是否服务目标画种。纯黑白任务核对正文颜色词，有意局部留色时写清颜色范围。
 - **`cel shading` 单独一个词切不动画风**：正文还挂着 150 词写实毛孔描述时全被压制，要么整套换，要么不换。
 - **小分镜里不写 `petite, child, little, 10-year-old`**，哪怕是否定式（`neither a 10-year-old`）也会被抽出来用；换 `slender, tall, teenage`。
 - **Q 版通道不混入正常比例的全身描述**，否则会出半 Q 半正常。
-- **`[R]` 档**：手指、双眼对称、发丝层次最先崩，务必补 `relaxed hands with five distinct fingers`、`symmetrical eyes`、`delicate hair strands in sharp focus`。
-- **`[Q]` 档**：开着 SLG 时不要堆 `ultra detailed, intricate`，会把边缘拉硬。
+- **档 R**：手指、眼睛或发丝表现不稳时，可单独试一项可见描述，例如 `relaxed hands with five distinct fingers`。按实际问题和用户想保留的画风选择。

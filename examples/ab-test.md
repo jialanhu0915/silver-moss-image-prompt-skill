@@ -1,6 +1,6 @@
 # 同 seed A/B 记录
 
-三组对照，2026-10-23，本机 ComfyUI。**结论是方向性的：单 seed、单一权重，不外推为统计结论。**
+三组同 seed 展示，2026-10-23，本机 ComfyUI。每组只有一个 seed，使用同一社区微调权重（未公开型号），历史记录没有 Shift。A 组交叉比较两份 caption 和一个改写器的开关；三组 caption 均有多处变化。
 
 ## 固定项
 
@@ -11,7 +11,7 @@ Steps 25 / CFG 3.0 / Euler / simple / SLG 关闭
 改写器 = 工作流内的 Qwen3.5-9B 文本节点（ComfySwitchNode 控制，开/关）
 ```
 
-**四组共用负面**
+**三组共用负面**
 
 ```text
 worst quality, lowres, bad anatomy, bad hands, extra fingers, extra limbs, watermark, signature, jpeg artifact, blurry, oversaturated, flat front lighting, evenly lit skin, studio fill light, anime, 2d, illustration, cel shading, cartoon, 3d render, cgi, doll, plastic skin
@@ -19,9 +19,9 @@ worst quality, lowres, bad anatomy, bad hands, extra fingers, extra limbs, water
 
 ---
 
-## A 组：写实语序（2×2）
+## A 组：写实 caption × 改写器（2×2）
 
-seed `738835547678523`。目的是把「写法的净效果」与「改写器的效果」分开。
+seed `738835547678523`。比较两份写实 caption 在这个改写器开、关时的结果。两份 caption 同时改变了光源、材质、镜头、站位和语序。修订版把购买咖啡的动作改成捧杯。
 
 |  | 基线 | skill 写法 |
 | :--- | :--- | :--- |
@@ -69,11 +69,11 @@ Rows of empty reading desks and green-shaded lamps recede to the right, dust dri
 
 **观察**
 
-- 基线把「图书馆」漂成哥特庄园：月亮居中、无人、无尺度参照、整张图退化成通用奇幻海报。
-- skill 版逐条落地：窗棂把月亮切成格、冷蓝月光、琥珀台灯只照桌面、右侧绿罩台灯阵列纵深、地上那只手套。这一组即使在改写器干扰下差异也没被抹平。
+- 基线按室外视点展示图书馆，巨月悬在建筑上方。
+- 修订版改为室内视点，加入老人、桌灯与窗棂。成图可见窗棂切过月面、冷蓝月光、桌面暖光、右侧成排的绿罩灯和地上的手套。
 - 瑕疵：老人背后的光束从右侧入画，和正后方月亮的方向矛盾；报纸内容不可辨。
 
-## C 组：导演层最小改动
+## C 组：茶馆的完整修订
 
 seed `551418087126216`，两组都关 upsampler。
 
@@ -94,11 +94,9 @@ Rain runs down the glass in long streaks and the street below is a soft grey blu
 **观察**
 
 - 前一版（未留存）写的是「落进褐色阴影 + 前景虚焦栏杆」，结果整体欠曝、报纸不可读、人脸沉暗、栏杆吃掉约四分之一画幅——绝对句被执行到了失效。
-- 修正版补上三条下限后，盖碗茶、可读报纸、窗外红尾灯、底部一条栏杆、身后堆叠椅子同时出现。基线版本身也不难看，只是没有这些指定细节。
-- 因此这一条记为「修正版有效」，**不是**「skill 版比基线版更好看」。
+- 修正版出现了盖碗茶、能看见分栏的报纸、窗外红尾灯、底部虚焦栏杆和堆叠椅子。栏杆的精确占比和报纸文案可读性没有测量。
+- 可查的图是简短基线与完整修正版。未留存的失败稿只能作为回顾，无法据此归因到某一条修正。
 
-## 这组测试没能证明什么
+## 解读边界
 
-- 不能说 skill 让画面更美：`a_base_off.png` 干净但平庸，`c_base_off.png` 本身成立。
-- 不能外推到其他 seed、分辨率、权重或参数档。
-- B 组仍开着 upsampler，写法与改写器的贡献混在一起。
+这些图展示了具体视觉决定如何进入成图。评价原始需求符合度、画面美感和各条写法的独立贡献，需要另做对照。A/B/C 的历史条件都介于 Q 与 R 预设之间。B 组两边都经过同一改写器，观察对应整条工作流。

@@ -1,65 +1,51 @@
 # Caption：正面提示词
 
-主体是一段散文，不是 tag 堆。模型见的 caption 由 VLM 重写，官方标注顺序是**构图 → 主体 → 动作 → 场景 → 颜色 → 光线 → 画风**，且只写可见信息。本仓库在这个基础上改了语序，见 §1。
+用自然语言写出希望模型抓住的画面条件。官方训练 caption 的标注维度包括构图、主体、动作、场景、颜色、光线与画风。实际写提示词时，选能约束用户要求和主要视觉意图的维度，按 §1 安排语序。
 
 ## 1. 语序
 
-默认顺序：`光线与色温 → 媒介与镜头 → 主体 → 动作与关系 → 场景 → 材质收尾`
-
-**前提**：本条假设链路上没有 caption 改写节点。三套顺序不要混用——
+先写最影响画面的信息。普通任务可从构图与主体写起。直接送入采样器、且光色是本次重点时，可以试 `光线与色温 → 媒介与镜头 → 主体 → 动作与关系 → 场景 → 材质`。
 
 | 来源 | 顺序 | 生效条件 |
 | :--- | :--- | :--- |
-| 官方标注规范 | 构图 → 主体 → 动作 → 场景 → 颜色 → 光线 → 画风 | 训练分布，模型觉得「自然」的顺序 |
-| 本节 | 光线 → 媒介与镜头 → 主体 → 动作 → 场景 → 材质 | 链路上没有改写节点 |
-| Prompt Upsampler 类节点 | 媒介 + 主体 → 场景构图 → 光线颜色细节 | 开了改写节点，最终顺序由它决定 |
+| 官方标注规范 | 构图 → 主体 → 动作 → 场景 → 颜色 → 光线 → 画风 | 官方标注指令列出的描述维度与顺序 |
+| 本 skill 的光色写法 | 光线 → 媒介与镜头 → 主体 → 动作 → 场景 → 材质 | 无改写节点时可试，语序的单独收益未验证 |
+| 本仓库 A/B 使用的 Prompt Upsampler | 媒介 + 主体 → 场景构图 → 光线颜色细节 | 以实际工作流的改写结果为准 |
 
-本节有意偏离官方顺序：官方把光线排在颜色之后、接近句尾，而光源写在句尾等于没写（见下条）。开着改写节点时不要在语序上花功夫——它会把光源句搬到中段，语序规则失效；此时把力气放在它必须补全、因而会保留的维度上：具体光源与色温、材质、构图位置、占比、可读下限（`diagnostics/sources.md` §五 T1、T2）。
+光线优先写光源、方向和受光表面，例如「绿灯管从上方把衬衫肩部染绿」。A 组同时改了描述内容和语序，观察到了具体光色落地。使用改写器时，优先核对这些要求在最终送入采样器的 caption 中是否仍在。见 [`sources.md` §五](../diagnostics/sources.md#五已实测记录)。
 
-- 光源写在句尾等于没写：先写「白衬衫」，末尾补「只有顶上绿灯管」，得到的仍是暖白平光。把光源提前，后面的皮肤衣服才被染色。
-- 多主体：主角色放第一段定调；次角色句首写反向特征切断继承——`In sharp contrast, the girl on the right wears NO glasses and has spotless skin with zero freckles`。
+- 多主体按位置分段，各自写清特征和接触对象。先用肯定的差异区分角色。人数和「整幅无字」这类全画要求继续写在正面。
 - 分段用自然换行，一段一话题（光线 / 主体 / 场景 / 文字）。`<|xxx|>` 闭合标签不在官方文档里，要用先自测。
 
 ## 2. 长度
 
-| 档 | 词量 | 场景 |
-| :--- | :--- | :--- |
-| 短 | 20~50 | 单物体、极简需求 |
-| 中 | 60~140 | 单人像、单场景（默认） |
-| 长 | 150~300 | 多人、复杂空间、大量图内文字 |
-
-不按长度凑词。用户说极简，就写极简；短提示词把 CFG 调高一点。
+长度随画面需要变化。单场景也可以写清取景、场景类型、当下状态和主要光色，只要这些信息能让画面更鲜明。多人分工、复杂空间、精确文字可以分段写。交付前先查有无关键意思只停留在概括词里，再合并重复描述。
 
 ## 3. 语言
 
 **跟着用户的语言走。** 用户用中文提问就用中文写 caption，用英文提问就用英文。一条提示词里同一事不要中英各写一遍。
 
-- 中文：用户用中文时没有理由换成英文。同 seed 对照里，用户的中文原话在构图与身体占比上优于译成英文的版本；英文版在光影与材质的一致性上更干净——两者各有长短，不构成「必须翻译」的理由【未验证，单次对照】。
-- 英文：用户用英文、或画面里要大段拉丁文字时用英文。
-- 不随正文变的：图内文字按要渲染的原文语言写（`text-in-image.md`）；用户明确指定语言时照用户。
+- 正文跟随用户语言是本 skill 的交互默认。官方推荐英文（训练量最多），同时支持中文等多语言。需要排查时可固定画面内容和参数，对照两种语言的表现。
+- 用户明确指定正文语言时照用户。图内文字独立于正文语言，按要渲染的原文写，见 [图内文字](text-in-image.md)。
 
 ## 4. 骨架
 
-```text
-[光照与色温]. [媒介、镜头与构图钩子].
-[主体：年龄 + 骨相 + 发色发质 + 表情 + 服饰 + 配饰].
-[动作：静态结果，如 shirt already pushed up，不要 pulling up her shirt].
-[场景：位置 + 材质 + 背景层次].
-[收尾：皮肤 / 材质 / 颗粒].
-```
+先定画面重点，再选能让它成立的线索。物件的结构让人认出场景，物件的状态让人读出时点，机位和光色让这些线索容易看清。例如产品需要看清哑光和透明材质时，写出分开的轮廓和盖沿的折射边。只要能加强气氛或构图，光色和材质细节也值得保留。
 
-进行时动词要占手，模型会为此多画一只手；静态结果只摆姿势。
+先写用户要求的那个瞬间，使用与当下阶段相符的动作或物件状态。动作涉及接触时，直接说清身体或物件的哪一部位碰到哪个表面。需要表现承重时，写清重量落在哪里。若使用涟漪、磨痕或影子，核对它们能否从已写明的动作或光源产生，且在当前景别里读得出。用户允许用结果替代动作时，才改写成最终姿势。
 
 ### 4.1 润色幅度跟着需求走
 
-先弄清用户想要什么样的图片；不按字数判断需求是否详细，也不重复询问已经说清的内容。若主体 / 题材、媒介 / 画风或主要气质等关键方向仍不明确，先问一两个聚焦问题；若核心想法清楚、只是画面细节少，就直接补全，不让用户填写问卷。
+先弄清用户想要什么样的图片；不按字数判断需求是否详细，也不重复询问已经说清的内容。关键方向足以影响交付时，问一个聚焦问题。核心想法清楚时，可直接成稿，把不影响意图的选择留给图像模型。
 
 - **描述已足够具体**：保留用户的构图、气质与独特选择；润色语序、主次和可见呈现，只补能强化原意的细节，不另起一套创意方向。
-- **描述比较粗略**：依据整体题材和风格补出连贯方案，明确主焦点，再从构图、动作 / 道具、光色、材质中选 2–3 个互相支撑的细节。若不同选择会明显改变画面，就先询问或给少量方向供选。
+- **描述比较粗略**：按 [入口的保底写法](../../SKILL.md#从需求写成画面) 补最影响结果的缺项。没有具体构思时，先定一个能交代题材的环境线索，配一条让主体或动作看得清的受光关系。已有角色、产品和指定道具保留其辨识条件。海报或开放概念题可进一步精修光色、构图和视觉记忆点。若不同选择会明显改变用户意图，就先询问。
 
-两种情况都不改变用户指定的主体、数量、关系、动作、风格、文字与排除项；不编造姓名、品牌、事件、年代等真实事实。避免无关形容词堆叠，把选择写成位置、形状、受光和接触关系，而不是只写「电影感」「梦幻」「高级」。用户明确要求忠实翻译、极简或不加戏时，按要求收敛。
+**指定项局改**：用户给了原提示词时直接复制，只替换指定内容所需的最小字句。修改处的具体程度沿用原文，例如用概括词替换概括词。逐字比对，保留其余措辞、顺序、标点、空格和换行。用户只要修改后的正文时，沿用 [交付规则](../../SKILL.md#编写与交付)，整条回复直接使用改后的正文。
 
-例：「雨夜街摊，一个女人拿热饮」——不止写 `A woman at a street stall on a rainy night, holding a hot drink.`，可以定成：
+所有写法都保留用户指定的主体、数量、关系、动作、风格、文字与排除项。把选择落实到位置、形状、受光或接触关系。用户明确要求忠实翻译、极简或不加戏时，按要求收敛。
+
+例：如果用户要在雨夜街摊突出一杯热饮，可以用蒸汽和暖灯把视线留在杯口。
 
 ```text
 Seen past the rain-beaded awning edge, a woman pauses in the left third with both hands around a paper cup. A narrow amber lamp catches a thread of steam; green fluorescent reflections break across the wet counter and continue as small pools down the empty alley on the right.
@@ -74,7 +60,7 @@ Seen past the rain-beaded awning edge, a woman pauses in the left third with bot
 | `masterpiece, best quality, 8k, ultra detailed` | 具体质感与笔触 |
 | 相机/引擎/软件型号单独写 | 它造成的可见结果 |
 | `beautiful, nice lighting` | `one warm beam from the back-left, deep shadow on the front` |
-| `dreamy, cinematic, vivid, detailed` 等互不关联的氛围词 | 一个视觉钩子 + 2–3 个互相支撑的可见细节 |
+| `dreamy, cinematic, vivid, detailed` 等互不关联的氛围词 | 大形与主焦点 + 一两条互相支撑的可见关系 |
 | `[填入角色名]` 之类占位符 | 写具体内容或删掉该项 |
 | caption 里写 bbox、JSON、坐标 | 移到提示词外面 |
 
@@ -82,7 +68,7 @@ Seen past the rain-beaded awning edge, a woman pauses in the left third with bot
 
 官方顺序：`Quality -> Score -> Meta -> Year -> Character -> Series -> Artist -> General`，示例 `best quality, highres, hatsune miku, vocaloid, @foo bar, 1girl, blue hair`。
 
-清洗：留角色名（`lillie (pokemon)`）；删版权大词（`pokemon`、`nintendo`，易出假发感，【社区】未对照）；删 `censored / mosaic censoring / watermark`；纯色背景换具体场景与光向。
+清洗时保留指定的角色、背景和可见文案，例如 `plain white background` 原样保留纯白背景。只删与用户意图无关的标签。遇到 `censored / mosaic censoring / watermark` 等标签，先确认它们是否描述用户明确需要的画面效果。
 
 禁止：SD 系权重语法 `(masterpiece:1.2)`、`[a:b:0.5]`——本模型没有这个机制。逗号硬串长句会丢关系，需要动作与空间时改散文。
 
@@ -96,13 +82,10 @@ She stands with her back to a shuttered storefront, looking toward the camera ov
 
 ## 7. 示例
 
-「便利店门口的女生，夜雨」：
+需求是「夏日正午，打烊的冰淇淋店。空柜台很亮，但要看得出刚忙完。无人、无字」。正面提示词可以直接写：
 
 ```text
-Cool blue-white fluorescent light spilling from a store window onto wet asphalt, 35mm at eye level, shallow depth of field.
-A slender 20-year-old East Asian woman in a soaked oversized grey hoodie stands under the awning just outside the glass door, wet hair clumped into dark strands on her cheek, hugging a paper bag with both hands, looking off to her left with an exhausted half-smile.
-Behind her the glass door reflects shelves and a green price tag; a wet plastic bag drifts in a puddle in the near foreground.
-Rain droplets caught in the fluorescent light, realistic wet skin highlights, muted teal-and-amber palette.
+横幅写实摄影。夏日正午，从顾客一侧平视刚打烊的冰淇淋店，浅色柜台横贯画面。内嵌的玻璃展示柜里，一排原本盛冰淇淋的不锈钢料槽已经清空。柜台后的卷帘落到底，午阳从侧面的临街窗照进来，在空台面上投下边缘清楚的亮斑。靠顾客一侧留着几圈相互叠压、尚未干透的杯底水痕，一把高脚凳斜拉出半步。柜台内外空无一人，整幅画面无可见文字。
 ```
 
-第一句锁光线与湿沥青，第二句才给主体，第三句补空间，末句收质感。
+展示柜的空料槽交代店的类型和清空状态，卷帘交代打烊，水痕和凳子交代客人刚走。侧窗的硬光让场景有明确的正午光感。

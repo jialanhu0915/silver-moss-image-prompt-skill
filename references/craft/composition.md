@@ -1,7 +1,6 @@
 # 构图与版面
 **何时查本文件**：用户点名版式（三分、对称、对角线、S 线）、要求空间层次（前景／中景／背景、景深）、要求留白或呼吸感、要求多人／群体排布、要求图文版面（海报、封面、图内标题层级）时。
-**总规则**：构图术语先降维成「谁在画面哪个区域、占多大、周围剩什么」；`rule of thirds`、`composition`、`balanced` 这类分析框架词基本不响应（见 §9），只有方位、占比与否定句落地。
-**定式句式**：`[物件] + [方位／占比] + [旁边是什么／不是什么]`。禁写「某处留白」，改写「某处只有什么、没有什么」。写前三问：能用手在图上点出位置吗 → 能换成比例或层数吗 → 这条在防哪种错画面；一问答不上就换写法或删掉。
+**总规则**：把构图术语落实成大形、主体、相邻区域的位置与大小。先写明哪里保留空面或低细节背景。方位和物件之间的关系足以说明时可省去比例，明确的全局排除项可放进负面提示词。
 
 ## 1. 基础版式：三分、黄金分割、对称、对角、三角、S 线
 | 中文 | English | 可直接抄进提示词的英文短语 | 它解决什么画面问题 |
@@ -25,7 +24,7 @@
 | 镜面二次框 | mirror frame | `A tall mirror on the right wall reflects her back; the wooden frame of the mirror is fully inside the image.` | 同框两个视角、空间复杂度。镜中内容常与本体不一致（衣服、姿势对不上），镜中易多手 |
 | 顶部结构 | archway | `A stone arch fills the top third of the frame as a curved band, with the street visible through it below.` | 顶部补结构、避免天空过空。拱门圆心常歪，与柱子组合易粘连 |
 
-## 3. 三层空间：每层只给一个角色
+## 3. 三层空间：按画面所需取用
 | 中文 | English | 可直接抄进提示词的英文短语 | 它解决什么画面问题 |
 | :--- | :--- | :--- | :--- |
 | 前景：遮挡 + 尺度参照 + 虚化 | near foreground | `In the near foreground at the bottom-left corner, a blurred cluster of white flowers covers the corner and part of her skirt, out of focus.` | 给尺度与在场感。必须给「位置 + 占比 + 虚化」三件套；写成花瓣细节则虚化被细节吃掉 |
@@ -33,16 +32,16 @@
 | 背景：交代地点 + 亮度对比 | background | `Far behind her the street recedes into soft haze, clearly darker than her face.` | 交代环境并托住主体。给「更暗／更亮」的比较级，不给背景细节清单 |
 
 **景深塌陷【推断】**：层数超过三时模型只剩最省事的「亮度分区」，四层被压成上暗／中亮／下暗三条横带，看起来就是上下各一条黑边。防塌五条：
-1. 只写三层，每层绑一个专有物件（花丛／她／街道），不重复写层级名词。
+1. 用确实需要的景层交代深度，直接写已有形状或物件的位置。连续空面也能承担空间层次。
 2. 一层一维：清晰度、亮度、色温、尺度各只用一次，两层不要都用「暗」。
 3. 删掉 `middle ground`、`in between` 这类抽象层词，直接写物件方位。
-4. 前景占比写数字：`about one sixth of the frame width`。
+4. 前景需要限住范围时，写清位置与宽窄，例如 `a narrow strip at the bottom edge`。
 5. 已出现上下黑边时正负一起补：正面 `evenly lit from edge to edge`，负面 `letterbox, black bars, heavy vignette`。
 
 ## 4. 留白与视线余量
 | 中文 | English | 可直接抄进提示词的英文短语 | 它解决什么画面问题 |
 | :--- | :--- | :--- | :--- |
-| 留白 | negative space | `The upper two thirds of the frame contain nothing but flat pale grey sky; no birds, no wires, no clouds.` | 高级感、文字位、情绪压强。留白是「缺席」，必须靠否定句表达；不给「没有什么」就一定会长出杂物 |
+| 留白 | negative space | `A continuous expanse of pale grey sky fills the upper frame, with subtle tonal variation near the horizon.` | 交代低细节区域的形状、范围和明度，给焦点或文案留出干净的邻接面 |
 | 视线余量 | looking space | `She faces right; the right third of the frame in front of her face is empty wall, and nothing crosses between her nose and the frame edge.` | 人物不憋、有「要去的地方」。主体朝右却放在右三分 → 脸贴边、画面憋死 |
 | 主体占比 | subject area | `The subject takes about one third of the frame area; the rest is quiet plain background.` | 控制呼吸感。面积不给数字时模型倾向填满 |
 | 满构图 | horror vacui | `Every part of the frame is packed: shelves, jars, hanging herbs, stacked crates, front to back, with no empty area anywhere.` | 集市、复古海报、要「丰盛」。不列举四类以上物件模型会自己留白，且易糊成一团 |
@@ -100,17 +99,17 @@ Her entire figure is inside the frame, every limb separated from the background 
 | :--- | :--- | :--- | :--- |
 | 网格与栏数 | grid / columns | `A strict two-column grid with a wide outer margin; the text block sits only inside the left column.` | 版面不散、像「设计过的」。写 `grid` 单独无效，要给栏数与范围 |
 | 标题层级 | type hierarchy | `A bold headline in the top fifth, a smaller subtitle directly beneath it, a block of small body text at the lower left.` | 字全一样大等于没有层级。三级字号差没写，模型把三段排成一样大 |
-| 字图占比 | text-to-image ratio | `The headline takes the top third; the photo fills the lower two thirds.` | 图被字淹或字被图挤。与留白率冲突时以留白率为准 |
+| 字图占比 | text-to-image ratio | `The headline takes the top third; the photo fills the lower two thirds.` | 先按完整文案的字级、行数和边距划出可读的文字区，再安排图形和剩余留白 |
 | 版面留白 | white space | `About forty percent of the poster stays blank cream paper.` | 呼吸、杂志感。比例过高时模型把主体一起缩小 |
 | 通栏标题 | full-width headline | `A single line of huge black type runs across the entire top of the poster, edge to edge.` | 强冲击、杂志封面。字太长会压缩变形或糊 |
-| 角落小字 | corner caption | `Four lines of tiny right-aligned text stacked in the lower-right corner.` | 版权条、规格、文艺感。字太小必糊，先减字再谈版式（字号与分辨率见 `core/text-in-image.md`、`core/params.md`） |
+| 角落小字 | corner caption | `Four lines of smaller right-aligned text in a clear area in the lower-right corner.` | 为规格或其他次要信息留位，按文案长度核算区域（见 [字号估算](../core/text-in-image.md#2-字号能不能放下没有脚本时怎么估)） |
 | 竖排 | vertical text | `A narrow vertical column of Chinese characters down the right edge, one character per cell.` | 中式、日式版面。竖排里的阿拉伯数字会挤成一坨 |
 
 一句话说清版面关系，把「谁在哪 + 谁多大 + 剩下什么空着」压进一句：
 ```text
 A full-width headline across the top, the product photo centered in the middle third, and a small block of text in the lower-right corner, with the rest of the page left blank.
 ```
-像素级落位（bbox、多框坐标、文字的精确位置）不在本文件范围，见 `core/layout.md`。版面描述再准也救不回放不下的字号——先减字，再谈版式。
+像素级落位见 [实验性 Layout](../core/layout.md)。空间不足时先调整版位、字级或画布尺寸，按原文检查能否排下。
 
 ## 9. 空转词清单
 | 空转词 | English | 换成（可直接抄） | 为什么不响应 |
@@ -157,4 +156,4 @@ The frame splits at the exact middle: identical rows of columns left and right m
 ```text
 A bold headline across the top fifth, a smaller subtitle beneath it, the product centered in the middle third, a small block of text in the lower-right corner, and the rest of the page left blank cream.
 ```
-自检五条：每层是否只有一个角色；有没有混进 §9 的词；事故预防句是否紧跟主体；留白是否用了否定句；比例、层数、人数是否给了数字。
+自检：空间层次是否服务焦点，留白里的可见背景是否清楚，位置和尺度是否足以执行，人数及其他指定数字是否保留。

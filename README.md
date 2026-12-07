@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README_ZH.md)
 
-A prompt-writing skill for [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image). It turns an idea, a reference description or a Danbooru tag dump into a caption polished to match the brief—preserving detailed direction or developing a rough concept—plus a negative prompt and sampling settings.
+A prompt-writing skill for [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image). It turns an idea, a reference description or a Danbooru tag dump into a caption that preserves the brief and specifies the visual decisions that matter, plus a negative prompt and sampling settings.
 
 Three style channels — **photoreal**, **anime**, **hybrid** (2D-in-3D, toon-shaded 3D, mixed media, split-style) — over a style-agnostic technique layer for camera, composition and aesthetics.
 
@@ -18,41 +18,39 @@ Skills are loaded when a task matches, so the structure decides what the model a
 
 | Layer | Directory | Contents | Loaded |
 | :--- | :--- | :--- | :--- |
-| Routing | `SKILL.md` | decision table, flow, self-check, hard rules | every time |
-| Contract | `references/core/` | caption writing, sampling, negatives, in-image text, Layout | first run, then as needed |
-| Creative | `references/creative/` | mode choice, concept mechanisms, elimination checks, execution budget | open-ended briefs |
-| Direction | `references/direction/` | composition decision (screen type, subject scale, conflict), directing brief, 2–5 decision cap, task profiles, poster layout | most requests, before craft |
+| Entry point | `SKILL.md` | drafting steps, worked patterns, output and checks | every time |
+| Contract | `references/core/` | caption writing, sampling, negatives, in-image text, Layout | as the deliverable requires |
+| Creative | `references/creative/` | mode choice, concept mechanisms, elimination checks, execution budget | when asked to develop a concept |
+| Direction | `references/direction/` | composition type, subject scale, trade-offs, directing brief, poster layout | when framing or layout calls for decisions |
 | Style | `references/styles/` | photoreal / anime / hybrid, each channel's own decisions only | one at a time |
 | Craft | `references/craft/` | camera, composition, aesthetics — style-agnostic | looked up per entry |
 | Diagnostics | `references/diagnostics/` | symptom tables, sources and evidence levels | when something breaks |
 
-A typical request loads `SKILL.md`, one contract file and one style file, and opens a craft file only for the specific technique it needs; an open-ended brief also loads the creative layer first.
-
-Maintenance rule: the reference tables are append-only. Entries may be added or corrected, never removed or merged; only the prose around them gets trimmed.
+The entry point identifies the creative decisions delegated by the brief. Worked patterns help establish a sound scene, action and visual focus. With a well-developed concept, preserve its distinctive choices and refine a specific weakness in composition, lighting or visual hierarchy. Consult specialist references as needed. For Layout, derive elements and box positions from the chosen visual draft.
 
 ## What the same-seed tests show
 
-Three same-seed pairs at 1360×752, Steps 25, CFG 3.0, Euler + simple, SLG off; only the caption changed, plus the prompt-rewriter switch on the first pair. **Single seed, single community weight — directional evidence, not statistics.** Captions, negatives and caveats: [`examples/ab-test.md`](examples/ab-test.md).
+Three same-seed comparisons at 1360×752, 25 steps, CFG 3.0, Euler + simple, and SLG off. Each uses one seed and the same community checkpoint. Each pair changes several details in the caption. Group A also compares the rewriter on and off. See the full [captions and observations](examples/ab-test.md).
 
-**Photoreal, light before subject.** Rewriter off: the skill caption lands the green canopy light, its reflection on wet asphalt, the blue-black street and the warm shelf interior; the thin baseline stays flat, warm and rainless.
+**Photoreal lighting and colour.** With the rewriter off, the skill example shows the specified green canopy light, reflections on wet asphalt, blue-black street and warm shelves. The revision also changes the framing and replaces the act of buying coffee with a figure holding a cup. The effect of sentence order still needs a separate test.
 
 | baseline | skill caption |
 | :---: | :---: |
 | ![baseline](imgs/a_base_off.png) | ![skill](imgs/a_skill_off.png) |
 
-**Concept plus direction.** The baseline turns the library into a gothic manor: moon centred, no human, no scale. The skill caption keeps the window mullions cutting the moon, cold moonlight, one amber desk lamp and a receding row of green-shaded lamps.
+**Concept plus direction.** The baseline places a giant moon above the library. The revision moves the viewpoint into the reading room and adds a seated figure and desk lamps. The resulting image shows the window mullions crossing the moon, with blue moonlight and a warm desk lamp.
 
 | baseline | skill caption |
 | :---: | :---: |
 | ![baseline](imgs/b_base_up.png) | ![skill](imgs/b_skill_up.png) |
 
-**Direction layer, two decisions.** Absolute phrasing ("sinking into brown shadow", blurred railing) buried the subject; naming a readability floor, a foreground share and a main light brought the newspaper, the lidded cup, the red tail light and the railing strip into the frame.
+**Full teahouse revision.** The revision shows newspaper columns, a lidded cup, a red tail light and a blurred railing at the bottom. The published images pair the short baseline with the full revision.
 
 | baseline | skill caption |
 | :---: | :---: |
 | ![baseline](imgs/c_base_off.png) | ![skill](imgs/c_skill_off.png) |
 
-The pairs show that specific, ordered captions are executed. They do not show that the result looks better: the baseline images are competent, and the skill versions are better specified rather than more attractive.
+The images let readers check which visual decisions appear in the outputs. Brief adherence, individual techniques, and aesthetic preference still need separate evaluation.
 
 
 ## Install
@@ -76,7 +74,7 @@ references/
 │   ├── params.md                   sampling, two presets, resolution table
 │   ├── negative.md                 layered negatives
 │   ├── text-in-image.md            glyph-size estimation, vertical text, text polluting the subject
-│   └── layout.md                   Layout JSON (experimental, off by default)
+│   └── layout.md                   Layout JSON (experimental spatial control)
 ├── creative/
 │   └── concept.md                  brief-first concept design: modes, intensity, mechanisms, budget
 ├── direction/
@@ -109,7 +107,7 @@ imgs/                               same-seed output pairs referenced by the REA
 
 ## Three design decisions
 
-**Rules are bound to sampling presets.** The official guide states that turning SLG off makes output look very realistic but may collapse detail. The skill splits accordingly: **Q** (SLG on, 50 steps, ≥1M px, for delivery) and **R** (SLG off, few steps, 0.6M px, for fast iteration). Preset-dependent rules carry `[Q]` / `[R]` tags (untagged ones hold at both), because anti-collapse phrasing overshoots at Q and is mandatory at R.
+**Sampling presets are starting points.** Use **Q** for detail (SLG on, 50 steps, 1–2 MP) or **R** for quick iteration (SLG off, 16–30 steps, around 0.6 MP). Follow the supplied workflow when it specifies settings. Try preset-related prompt adjustments when the corresponding issue appears. Their independent effects are still untested.
 
 **Only visible information.** The official captioning spec asks for composition, subjects, actions, setting, colours, lighting and artistic style, and for visible information only. Camera bodies, render engines, software names and artist IDs therefore do little on their own — write the visible result instead. The rule runs through every file.
 
@@ -117,9 +115,9 @@ imgs/                               same-seed output pairs referenced by the REA
 
 ## Known limits
 
-- **Layout is experimental and off by default.** The bundled compiler validates draft fields and coordinate conversion, not semantic placement or generated image quality. The example compiles with it; actual MOSS-Image output has not been tested. See `core/layout.md` and `examples/layout.md`.
+- **Layout is experimental.** Use bounding boxes when placement, subject scale or reserved space is essential to the brief and the workflow accepts Layout JSON. The bundled compiler checks draft syntax and coordinates. Placement and text accuracy in generated images remain untested. See [Layout](references/core/layout.md) and [examples](examples/layout.md).
 - **Rules are only partly tested.** One same-seed round exists (`examples/ab-test.md`, `sources.md` §五), with a single seed and one community weight; everything else in the technique layer still comes from general photography and illustration practice, and claims of the form "this works better on this model" stay marked unverified.
-- **Word order assumes no rewriter.** The caption order in `core/caption.md` holds when nothing rewrites the caption between you and the sampler. A prompt-upsampler node reorders it toward medium-and-subject first; with one in the loop, spend the effort on decisions it must keep rather than on order.
+- **Sentence order still needs a dedicated comparison.** Try putting light first when lighting is central and the caption goes straight to the sampler. If the workflow rewrites the caption, check that its final text retains the important visual choices.
 - **The creative layer is taste, not measurement.** Concept modes, mechanism list and elimination checks are the author's judgement and marked unverified; they describe how to design a picture, not what the model will render. None of the four walkthroughs in `examples/creative.md` has confirmed output.
 - **The direction layer borrows from film and design practice.** Framing, camera and colour advice is general craft, not measured behaviour of this model; the decision cap (2–5 items) is a guard against prompt bloat, not a validated threshold.
 - **Three channels only.** Multi-panel comics and game HUD are not written up yet. Posters now have `direction/poster.md` for hierarchy, safe title zone, reading path and type-image relation, but complex infographics, multi-column collateral and exact text placement still lack dedicated procedures and testing; many core and craft entries carry over, yet each lacks its own rules.
@@ -128,8 +126,8 @@ imgs/                               same-seed output pairs referenced by the REA
 
 - [ ] Same-seed A/B for the remaining unverified claims (template in `sources.md`; first round in [`examples/ab-test.md`](examples/ab-test.md))
 - [ ] Four-scenario creative A/B, upsampler off: library (boost), cosmic poster (spectacle), castle bridge (faithful), tea poster (flat print); 2–3 seeds each, blind-rated for first-glance impact, concept distinctiveness, compositional clarity and brief fit
-- [x] Direction-layer A/B: baseline vs one or two added decisions only — one pair done at one seed, see `examples/ab-test.md` §C
-- [ ] Repeat the A/B at 2–3 more seeds and at preset Q before treating any result as general
+- [ ] Direction-layer comparison: keep the concept fixed and add one decision at a time
+- [ ] Multi-seed comparisons: move only the lighting sentence, and separately test SLG, steps, dimensions and corrective phrasing
 - [ ] Multi-panel comic channel (blocked on Layout stability)
 - [ ] Extend poster work: complex infographics, multi-column collateral, exact text placement (basics live in `direction/poster.md`)
 - [ ] Game screenshot / HUD channel

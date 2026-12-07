@@ -1,13 +1,15 @@
-# 美学词汇：光、色、技法、流派、材质
-要指定**光位、色彩关系、画种技法、风格流派、材质氛围**时读本文件；只缺镜头或版式时读 `camera.md` / `composition.md`。官方 caption 规范要求逐项描述 `colors`、`lighting`、`artistic style` 三个维度且只写图上可见信息，落在这三个维度里的词（`loop lighting`、`teal-and-orange`、`cel shading`）像素对应稳定；作者名、品牌名、软件名、渲染引擎名单写无效。
-「可抄英文短语」是起始写法，替换主体与方位即可。通道列：`写实` 走 `styles/photo.md`，`二次元` 走 `styles/anime.md`，`通用` 两条通道都成立；混合画面先读 `styles/hybrid.md` 的三问再回来挑行。
+# 美学：光、色、技法、流派、材质
+
+先按 [导演简报](../direction/brief.md#3-把意图落实到一两条决定) 定大形、留白和焦点，再来查能表现它们的光位、颜色、边缘和材质。只取当前需要的效果，把它写到具体位置、表面或轮廓上。下表短语用于查写法，效果判断来自美术经验。官方 caption 规范包含颜色、光线、艺术风格，见 [规则出处](../diagnostics/sources.md)。
+
+通道列按 [写实](../styles/photo.md)、[二次元](../styles/anime.md) 或通用区分。混合画面先确认主体、融合方式和边界，见 [混合通道](../styles/hybrid.md)。
 ## 1. 光位分工
-一条光只写一个主控。同句出现两个方向相反的主光（`window light from the left` + `hard spotlight from behind`）会被平均成平光；要多层就写明每层负责哪个部位。
+先定主光的方向、高低与受光面，再看投影落在哪个面上。光源高低影响投影长度，光源的视角大小影响影缘软硬。描述亮带时，分清它是照亮的区域、表面反光还是遮挡形成的明暗。需要环境反光或第二光源时，写清它影响哪个表面、强度有多大。
 | 中文 | English | 可抄英文短语 | 可见结果 | 通道 |
 | :--- | :--- | :--- | :--- | :--- |
 | 主光 | key light | `a single strong key light from the upper left` | 定投影方向与暗部位置，其余光只提亮不改几何 | 通用 |
 | 辅光 | fill light | `a weak fill light lifting the shadow side without erasing it` | 暗部有细节但不消失，明暗比被压缩 | 通用 |
-| 轮廓光 | rim light | `a thin bright rim light along the hair and shoulder edge` | 边缘一圈窄亮线，主体从背景里被切出来 | 通用 |
+| 轮廓光 | rim light | `backlight catches the outer edge of the shoulder facing the window` | 背侧光能照到的那段边缘更亮 | 通用 |
 | 发丝光 | hair light | `a top-back hair light picking out individual stray strands` | 发梢分离、细发丝发亮 | 写实 |
 | 负补光 | negative fill | `negative fill on the shadow side, the shadow side crushed to near black` | 暗侧更黑、边缘更利，明暗比被动拉大 | 写实 |
 | 实用光 | practical light | `a practical table lamp visible in frame lighting her from below-left` | 光源本体入画，光向与灯位严格一致 | 通用 |
@@ -17,7 +19,7 @@
 | 接触阴影 | contact shadow | `a tight dark contact shadow where the cup meets the table` | 物体与承托面之间一条深色窄影，缺它像贴纸 | 通用 |
 | 剪影 | silhouette / contre-jour | `full silhouette against a blown-out window, no detail on the body` | 主体全黑、背景过曝，只剩外形 | 通用 |
 | 硬光 | hard light | `hard direct sunlight, crisp-edged shadows with a sharp boundary` | 投影边缘锐利、明暗交界线清楚 | 通用 |
-| 柔光 | soft light | `large soft source, shadow edges fully diffused, no hard terminator` | 明暗过渡宽，找不到交界线 | 通用 |
+| 柔光 | soft light | `broad window light, soft-edged shadows and a gentle transition across the curved surface` | 转面与投影边缘过渡柔和，接触处仍可有窄影 | 通用 |
 
 ## 2. 六式人像布光
 二次元通道里光位词收益有限，更吃「色片 + 硬软过渡」，要写成可见形状：`a hard-edged shadow dividing the face in half`。【需核】宽光显宽、窄光显窄的复现稳定性取决于训练图分布，长期使用前同 seed 做一次 A/B。
@@ -31,10 +33,10 @@
 | 窄光 | narrow lighting | `narrow lighting, only the far cheek is lit, the near cheek in shadow` | 脸显窄、下颌线更利，暗部压缩轮廓 | 写实 |
 
 ## 3. 明暗比与风格化光影
-`high-key` 与 `low-key`、`chiaroscuro` 与 `flat overcast daylight` 不能同框，同时出现会被平均成中间调。写 `low-key` 时就删掉一切提亮词（`bright`、`luminous`、`glowing`、`fair porcelain skin`、`daylight`）——删冲突词比补 `very dark` 有效。
+先决定亮、中、暗的大面积分布，再比较焦点和它紧贴的底面。整体明亮时让大面积明度偏高，在关键表面留出浅亮和浅暗，亮斑避开需要看清的边界或痕迹。整体低对比时，仍可把最清楚的一段边缘或最大的局部明差给焦点，把邻近区域的细节减下去。整体偏暗时写清仍可辨认的部位，以及光落在哪里。
 | 中文 | English | 可抄英文短语 | 可见结果 | 通道 |
 | :--- | :--- | :--- | :--- | :--- |
-| 高调 | high-key | `high-key lighting, near-white background, almost no shadow on the face, milky lifted blacks` | 全图明亮、暗部极浅、对比低 | 通用 |
+| 高调 | high-key | `an even pale background, bright diffuse light with gentle tonal change across the face, and a soft shadow beneath the chin` | 浅亮大形，保留造型所需的过渡与边界 | 通用 |
 | 低调 | low-key | `low-key lighting, one narrow pool of light, most of the frame near black` | 大面积近黑、单一光池，暗部占比远大于亮部 | 通用 |
 | 明暗对照 | chiaroscuro | `chiaroscuro, forms modeled only by a slow falloff from light into deep shadow` | 体积靠长渐变塑造，无硬边 | 通用 |
 | 暗黑主义 | tenebrism | `tenebrism, a single raking spotlight out of total darkness, everything else swallowed in black` | 光像切进来，背景明度归零 | 通用 |
@@ -48,7 +50,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 棚拍闪光 | studio strobe | `bare studio strobe, hard specular hotspot on the forehead, sharp shadow on the backdrop` | 高光点小而亮、投影边缘硬 | 写实 |
 | 窗光 | window light | `soft directional window light from camera left, gradual falloff into the room` | 单侧柔光、缓慢衰减、暗部大 | 通用 |
-| 阴天光 | overcast daylight | `flat overcast daylight, no cast shadows anywhere, cool grey cast` | 几乎无投影、低对比、整体偏冷灰 | 写实 |
+| 阴天光 | overcast daylight | `diffuse overcast daylight enters through the opening, the floor gently darkening farther inside` | 受光面可有宽缓的明暗变化，遮挡与接触处可保留柔影 | 写实 |
 | 黄金时刻 | golden hour | `golden hour backlight, long shadows raking across the ground, warm amber rim on the hair` | 暖橙光、影子极长、发丝金边 | 通用 |
 | 蓝调时刻 | blue hour | `blue hour, deep cobalt ambient sky against warm tungsten windows` | 环境深蓝、人造光暖橙，冷暗暖亮 | 通用 |
 | 钨丝灯 | tungsten | `tungsten interior light, warm orange cast on skin and walls` | 整体橙黄，肤色偏暖 | 通用 |
@@ -60,7 +62,7 @@
 | 空气尘雾 | haze / dust in the air | `thin dust haze in the air, the background losing contrast behind it` | 远处对比下降、亮部发灰、黑位抬高 | 通用 |
 
 ## 5. 色彩
-饱和度和明度必须成对写（只写 `pastel` 可能得到高明度高饱和的糖果色，只写 `desaturated` 可能得到脏灰），稳定式是 `high value, low chroma`；二次元肤色写 `skin tone variation` 会退化成脏斑，改用 `a soft cool tint along the shadow edge of the face`。
+先从指定色、主体材质和现场光源取色。选一个需要读出的局部，写清颜色落在哪个形状上、面积多大、紧邻哪种明度或彩度。限定色盘时保留用户指定色。形状、明差或同色的彩度差已能聚焦时，沿用环境色。下表的配色只在题意、材质或光线提供依据时选用。把这些色名换成另一组也同样成立时，回到现场找真正要读清的形状和相邻底色。
 | 中文 | English | 可抄英文短语 | 可见结果 | 通道 |
 | :--- | :--- | :--- | :--- | :--- |
 | 明度分层 | value structure | `a clear three-value structure: bright highlights, mid-tone skin, near-black background` | 缩略图状态也能认出主体轮廓 | 通用 |
@@ -73,7 +75,7 @@
 | 三角配色 | triadic palette | `triadic palette of mustard yellow, teal and muted red` | 三色均势，无主从 | 通用 |
 | 单色 | monochrome | `monochrome in a single deep indigo, structure read only by brightness` | 只有一个色相，色相通道被锁死 | 通用 |
 | 双色调 | duotone | `two-ink duotone print, black and burnt orange only` | 所有像素只落在两色连线上 | 通用 |
-| 冷暖分离 | warm/cool separation | `warm skin against a cool blue-grey environment` | 主体与背景分属冷暖两侧，最省力的主体分离 | 通用 |
+| 冷暖分离 | warm/cool separation | `the warm brick edge against a shaded grey-blue courtyard` | 已有材质和环境光在相邻区域拉开色温 | 通用 |
 | 主色占比 | dominant color ratio | `the frame dominated by desaturated concrete grey, one small red accent` | 大面积底色加小面积强调，面积差制造重心 | 通用 |
 | 青橙调 | teal-and-orange | `teal-and-orange grade, deep teal shadows, warm amber skin tones` | 暗部青、肤色橙，互补色对固定在两个位置 | 写实 |
 | 灰调 | desaturated | `desaturated muted palette, everything pulled toward grey, low chroma throughout` | 全图发灰，色相保留但彩度整体压低 | 通用 |
@@ -84,13 +86,13 @@
 | 霓虹双色 | neon bimodal | `electric cyan and hot magenta neon only, no other hue in frame` | 只有两个饱和色，其余归黑，中间色相缺失 | 通用 |
 | 褪色旧照 | faded / sun-bleached | `faded sun-bleached color, cyan shift in the shadows, yellowed highlights` | 高光偏黄、暗部偏青，整体失饱和 | 写实 |
 | 限色 | limited palette | `strictly limited to four colors: cream, rust, charcoal, forest green` | 颜色极简、画面干净，去掉随机配色 | 通用 |
-| 冷环境暖肤色 | warm skin in a cool environment | `warm sunlit skin against a cold blue-grey interior, temperature contrast kept clean` | 皮肤是画面唯一暖区，人自动成为焦点 | 通用 |
+| 冷环境暖肤色 | warm skin in a cool environment | `warm sunlit skin against a cold blue-grey interior, temperature contrast kept clean` | 受直射光的皮肤与阴处环境形成局部色温差 | 通用 |
 | 环境染色 | color contamination | `the green wall casting a green tint onto the shadow side of her face` | 暗部带环境色，皮肤不再塑料白 | 写实 |
 | 肤色分区 | skin tone variation | `warmer red at the nose and ears, cooler olive on the jaw, faint blue in the beard shadow` | 一张脸上多个色相，来自血管密度与角质厚度不均 | 写实 |
 | 白平衡错配 | white balance mismatch | `uncorrected white balance, warm tungsten skin against a daylight-blue window` | 同图两种色温并存 | 写实 |
 
 ## 6. 绘画与平面技法
-技法词的冲突：`impasto` / `gouache` / `watercolor` 与 `black outlines`、`lineart` 天然对立，同框退化成不存在的画种；`cel shading` 与 `soft shading` 必须二选一，同写得到半硬半软的糊面；`screentone` 只配 `monochrome / greyscale`，带彩色会局部留色。写实通道里出现任何颜料词都会把照片拉成画，要质感改用 §8。
+先选符合目标媒介的主要造型方式，再给焦点和背景分配边缘与细节。对同一表面，明确明暗交界是平涂硬边还是柔和过渡。不透明水粉可以用掺白的浅色色片铺亮面，干笔断边只留给需要强调的局部。透明罩染的纸底透色是另一种效果，使用时明确分配到相应区域，并检查全局负面词。不同区域可以分工，例如角色用硬边色片，远景用宽缓的渐层，共用光向和明度关系。写实照片的表面质感见 §8。
 | 中文 | English | 可抄英文短语 | 可见结果 | 通道 |
 | :--- | :--- | :--- | :--- | :--- |
 | 厚涂 | impasto | `heavy impasto, thick ridges of oil paint catching the light, visible bristle marks` | 颜料有立体凹凸，脊线带真实高光与投影 | 二次元 |
@@ -128,10 +130,10 @@
 | 太阳朋克 | solarpunk | `solarpunk, dense greenery growing over white architecture, bright high-key daylight, stained-glass mosaic panels` | ①建筑与植物共生 ②高调明亮日光 ③白与浅木加彩色玻璃拼贴 | 通用 |
 | 中世纪现代 | mid-century modern | `mid-century modern illustration, flat geometric shapes, mustard teal and brick red, slight paper grain` | ①扁平几何加有机形 ②有限复古配色 ③轻微纸纹与套色偏移 | 二次元 |
 | 黑色电影 | film noir | `film noir still, high-contrast black and white, venetian blind shadows across the wall, low camera angle` | ①高反差黑白 ②百叶窗格栅硬投影 ③低机位与倾斜构图 | 写实 |
-### 7.1 流派名与可见特征：两者都成立，判据在词锁定了什么
-- 锁定**工艺与材料**的词——`gouache`、`ukiyo-e`、`risograph`、`cel shading`、`impasto`——放在提示词开头就能切换整图美术方向，它在 `artistic style` 维度里对应唯一的像素工艺（纸纹、网点、平涂、笔触厚度），单写有效，仍建议补一条可见证据；锁定**时代、题材与构图习惯**的词——`Baroque`、`Bauhaus`、`Art Nouveau`、`vaporwave`——名字指向作品集合的模糊中心，展开后可以差出教堂、海报、家具，必须配三个可见特征，否则交回的是集合的平均值。
-- 流派名会带出无关经典元素：`film noir` 自带雨夜街道与烟，`Bauhaus` 可能交一张海报而不是场景；只借其中一项时直接写那一项。两个流派名并列还会互相稀释，两组特征才能按比例叠加。
-- 推荐式：**流派名（一个）+ 三个可见特征 + 一个排除句**，例 `Art Nouveau poster, whiplash curves, flat muted sage and gold color fields, even-weight outlines, no photographic texture.`
+### 7.1 流派名与可见特征
+
+- `gouache`、`risograph`、`cel shading` 等词可指明工艺。写清纸纹、网点或平涂交界出现在哪个区域。
+- `Baroque`、`Bauhaus`、`Art Nouveau` 等名字可指向不同题材和媒介。保留用户指定的流派名，并写出当前画面用到的特征及其位置。例如让单条鞭形曲线沿宣传图的外沿围合主视觉。只借一种特征时可直接描述它。
 - 【需核】`brutalist`、`vaporwave`、`solarpunk`、`mid-century modern` 多义或跨媒介（建筑、平面、网页；音乐、视觉；文学运动、视觉风格），在 MOSS-Image 上的绑定强弱未实测。
 
 ## 8. 材质与质感
@@ -153,26 +155,17 @@
 | 湿发 | wet hair | `wet hair clumped into separate dark strands with sharp highlights` | 头发成缕、发暗、反光锐利 | 通用 |
 | 磨损 | worn and scratched | `scratched paint with the metal showing through at the edges, chipped corners` | 掉漆露底材，磨损集中在受摩擦处 | 通用 |
 | 半透明 | translucency | `translucent rice paper glowing from behind, the silhouette of the hand visible through it` | 背光透出后方形状 | 通用 |
+| 透明与折射 | transparency and refraction | `the tile seam remains visible through the clear wall, bending slightly near the curved edge` | 透过材质看到的同一条背景线，可以轻微偏移或变形。表面的反光可另用窗或天空等实际可映到的对象交代 | 写实 |
 
 ## 9. 情绪词拆成可见描述
-| 中文 | English | 可抄英文短语 | 可见结果（四个旋钮） | 通道 |
-| :--- | :--- | :--- | :--- | :--- |
-| 治愈 | healing | `soft high-key morning light, pale cream and mint palette, generous empty space around her, nothing sharp in frame` | 高调近乎无影；暖白加淡青绿、高明度低彩度；中等密度；四周留呼吸空间、无锐角 | 通用 |
-| 温柔亲密 | intimate | `soft window light from the left, warm cream palette, she fills most of the frame, background dissolved into blur` | 单侧窗光、明暗比小；暖肤色加奶油白；主体占画面大部分；浅景深 | 通用 |
-| 孤独 | lonely | `one small distant light source, the figure tiny in a vast empty concrete space, everything else cold blue-grey` | 单一小光源、暗部占多数；冷青灰、几乎无暖色；主体极小；大面积空场 | 通用 |
-| 压抑 | oppressive | `harsh overhead fluorescent light, heavy vignette, the low ceiling pressing down, walls closing in` | 硬顶光、投影压向人物；钠黄或病态绿、低明度；天花板入画；无留白 | 通用 |
-| 危险 | dangerous | `hard side light, deep black surroundings, a red practical glowing behind, foreground bars crossing the frame` | 硬侧光、大面积深黑；深红或琥珀点光配冷背景；主体被遮挡；前景横插物 | 通用 |
-| 神圣 | sacred | `a shaft of light from above through dust, gold and cold white, symmetrical composition, vast empty air above` | 顶光加体积光；金色配冷白；居中对称；上方大量留白 | 通用 |
-| 怀旧 | nostalgic | `faded low-contrast color, yellowed highlights and cyan shadows, slight softness, fine visible grain` | 低对比、黑位抬升；高光偏黄、暗部偏青、低饱和；轻微失焦；可见颗粒 | 通用 |
-| 恐怖 | horror | `a single hard light from below, the rest of the frame pitch black, desaturated cold green, a dark shape at the frame edge` | 单点硬光、其余全黑；冷绿去饱和；主体贴边；前景遮挡、暗角重 | 通用 |
 
-别写 `healing`、`lonely`、`oppressive`、`emotional atmosphere` 当画面描述——它们不在标注规范要求的可见信息里，只会被当成风格词借用某个常见模板。上表的 English 列只是索引，抄短语列才是内容。
+问情绪靠什么被看见。安静可以来自一片连贯的空面与集中的细节，轻快可以来自形状的走向和动作前方的余量。物件的位置、间距和状态都能交代时间或动静。选取场景里已经有的关系，辅以一处能让它更清楚的明差、色差或边缘。情绪词可以概括方向，实际画面由这些可见事实交代。
 
 ## 10. 空转词与替代写法
 | 中文 | English | 可抄英文短语 | 可见结果 | 通道 |
 | :--- | :--- | :--- | :--- | :--- |
-| 电影感 | cinematic | `anamorphic widescreen framing, teal-and-orange grade, oval bokeh, horizontal flare streak` | 从「像电影」落到画幅、调色、散景形状与眩光方向 | 写实 |
-| 氛围感 | aesthetic | `dusty blue and warm cream, matte paper texture, one soft window on the left` | 从评价词落到色盘加材质加光位三件 | 通用 |
+| 电影感 | cinematic | `a wide frame held at platform level, the platform edge leading into the open frame to the right` | 交代具体取景与视线方向 | 写实 |
+| 氛围感 | aesthetic | `a broad area of bare plaster, with soft tonal variation toward its edges` | 说明什么占住画面，细节落在哪里 | 通用 |
 | 艺术品级 | masterpiece / best quality | （删掉，词位让给皮肤与材质细节） | 无；来源是评分站排序标签，不对应任何像素 | 通用 |
 | 8k / 4k | 8k, ultra HD | `visible microscopic pores, individual eyelashes, fine fabric weave` | 从输出参数落到具体部位的细节证据 | 通用 |
 | 超高细节 | ultra detailed | `detailed only on the face and hands, clothing left loose and painterly` | 指定细化部位，避免全图均匀锐化发硬 | 通用 |
@@ -181,15 +174,13 @@
 | 渲染器名 | 4k octane render / UE5 | `hard contact shadows, physically consistent reflections` | 从软件名落到它造成的可见结果 | 通用 |
 | 体积光单写 | volumetric lighting | `dusty air, visible shafts from a window with slats` | 缺介质只剩柔光，补介质才有光柱 | 通用 |
 | 戏剧光 | dramatic lighting | `a single hard key from the upper right, the left side of the face near black` | 从笼统形容落到方向与明暗比 | 通用 |
-| 有情绪 | moody | `low-key, desaturated cool palette, crushed shadows` | 从平均值落到明暗比与色盘 | 通用 |
+| 有情绪 | moody | `the repeated window bays narrow toward the far end, where one bay opens onto sky` | 用具体的场景关系和疏密变化交代情绪 | 通用 |
 | 色彩鲜艳 | vibrant colors | `high chroma, dominated by cobalt and vermilion, one small pale accent` | 从程度词落到三四个色名加占比 | 通用 |
 | 专业摄影 | professional photography | `three-point lighting, softbox above camera left, 85mm at eye level` | 从器材身份落到布光结构 | 写实 |
 | 作者风格 | by [artist name] | 该作者的三个可见特征：笔触、配色、构图 | 作者名不在可见信息内，且会把多种风格混成一锅 | 二次元 |
 
-## 11. 美学组合配方
-- **写实 · 低调 + 冷暖分离 + 湿面反射**：`low-key window light from camera left, deep teal shadows against warm amber skin, one narrow shaft of dusty air catching the light, the lacquered tabletop mirroring the window with a thin specular edge along the cup, real shadow falloff and no flat front fill.` → 夜景室内人像、静物、产品近景。
-- **写实 · 黄金时刻逆光 + 大气透视**：`golden hour backlight with long shadows raking across the ground, warm amber rim on the hair, distant hills washed out to pale blue-grey, thin dust haze softening the light sources.` → 户外黄昏、公路、田野、背影。
-- **二次元 · 水粉厚涂 + 限色 + 疏密分级**：`opaque matte gouache on rough cold-press paper, chalky dry surface with visible brush ridges, palette strictly limited to dusty blue, warm cream, sage and rust, even-weight contours, fine detail reserved for the face and left loose elsewhere, no photographic texture.` → 轻小说封面、角色半身、插画海报。
-- **二次元 · 赛璐璐截帧 + 硬投影**：`cel shading with two flat tones per surface, crisp lineart, hard-edged shadows dividing the face in half, late afternoon sunlight through window slats casting parallel bands across the corridor.` → TV 动画截帧、Galgame CG、分镜试稿。
-- **通用 · 高调治愈 + 粉彩 + 大留白**：`high-key overcast daylight with no cast shadows, pale cream and mint at high value and low chroma, the figure small in a wide empty room, generous negative space at the top of the frame.` → 生活方式、母婴、治愈系配图。
-- **通用 · 单色片 + 体积光 + 材质反差**：`the whole scene washed in one deep red gel, volumetric god rays through smoke, velvet absorbing light next to a polished metal edge catching one hard streak.` → 概念图、舞台、悬疑海报。
+## 11. 让两条决定互相支撑
+
+- **明亮建筑照片**。「通透光线、唯美高调」只定了气质。可以写「整面石灰墙保持明亮而有层次，墙脚一道窄影顺着台阶的折线走」。浅调大形保住亮度，窄影让台阶轮廓可读。
+- **克制的平涂插画**。门扇沿一侧排成窄带，另一侧留给整片浅墙。半开的那扇打断了重复，只在它的门沿与背后的暗缝之间留一道清楚的交界。门扇的朝向和局部明差都指向同一处，浅墙保持连贯。
+- **同一表面上的形状关系**。要突出窗框的直线和一只圆盘的圆边，可以把窗框的宽条反光放在盘旁，隔一段空面，让两种形状都完整。需要交叉时，先确认两者在同一机位下确有共同落点，再写出交点。试把细节全部遮住，看看两块形状本身能不能撑住画面。

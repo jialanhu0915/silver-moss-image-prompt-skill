@@ -33,15 +33,15 @@ nsfw, worst quality, bad anatomy, watermark, jpeg artifact
 blurry, out of focus, lowres, bad hands, extra limbs, extra arms, extra legs, extra hands, extra fingers, fused fingers, missing fingers, deformed hands, fused bodies, malformed limbs, distorted face, asymmetrical eyes, cross-eyed, low quality
 ```
 
-多人场景追加 `twins, identical faces, same hair color, cloned faces, duplicated heads`。
+需要外观互异时，可按问题选 `identical faces` 或 `cloned faces`。相同外观、同型产品和所需身体部位要保留。
 
-### L2 风格封杀（两套互斥，**不能混用**）
+### L2 风格候选词（按成图目标选用）
 
 写实通道（`styles/photo.md`）：`anime, 2d, illustration, cel shading, painting, 3d render, cgi, doll, plastic skin, airbrushed skin, smooth waxy skin, cosplay, wig, synthetic hair, digital art`
 
 二次元通道（`styles/anime.md`）：`photorealistic, real human, photograph, live action, camera flash, film grain, microscopic pores, 3d render, cgi, plastic skin, sketch, rough sketch, uncolored patches, thick black outlines, vector art, oversaturated neon colors`
 
-把写实那套粘进二次元提示词，画面会被硬推向照片；反之亦然。
+两组是按需取词的候选池。先删与目标媒介或镜头效果冲突的词。例如动画原画保留 `sketch` 及未上色部分，扁平矢量保留 `vector art`，粗线条漫画保留 `thick black outlines`，复古动画若要胶片颗粒就保留 `film grain`。这些目标词应从负面池剔除。要求浅景深、运动模糊、同色发或双胞胎时，L1 也按同样原则筛选。
 
 ### 混合通道（`styles/hybrid.md`）
 
@@ -61,15 +61,15 @@ blurry, out of focus, lowres, bad hands, extra limbs, extra arms, extra legs, ex
 
 ## 3. 纪律
 
-1. **同一系列图，负面提示词一字不改**（哪怕加一个 `orange skin` 都会让全图偏移）；单张图的特殊要求在**正面**解决。
-2. **长度别贪**：官方只给 5 个词，社区池动辄几百词；本 skill 的做法是 L0 必带、L1 少量、L2 一套、L3 按需，总长度控制在 40~80 词。没有公开的消融实验证明长负面池更好，想加长先自己做一次 A/B。
+1. 比较正面改动时固定负面词。只有负面压掉了目标细节或确实需要排除某个全局元素时，再单独调整负面词。
+2. **从短列表起步**：L1、L2、L3 只加与当前问题有关的词。40–80 词可以作为长列表的复核提示，收益和阈值均未验证。增删时固定正面和采样参数，只改一项再看结果。
 3. **负面词不是越狠越好**：`ugly, worst quality, bad` 这类堆叠会同时压低细节能量，档 Q 下尤其明显。
-4. **负面词无法修正结构性错误**：多一只手、气泡指错人、人物跨出格子，删词没用，要改正面的分块/坐标/描述。
+4. **逐项检查排除范围**：数量、动作分工和版位由正面描述。逐个检查附加负面词是否也能指向目标本身、它的上位类别或所需效果。例如 `passengers` 涵盖唯一的旅客，`pigeons` 涵盖指定的白鸽，`duplicate shoe` 可能碰到同款鞋。需要直接出字时还要查 `lettering` 等泛称。只保留确实指向多余物件或工艺错误的项，含义容易重叠时省去该项。
 
 ## 4. 交付格式
 
 ```text
-worst quality, bad anatomy, watermark, jpeg artifact, blurry, out of focus, lowres, bad hands, extra fingers, fused fingers, deformed hands, distorted face, anime, 2d, illustration, cel shading, 3d render, cgi, doll, plastic skin, cosplay, wig
+worst quality, bad anatomy, watermark, jpeg artifact, text, people
 ```
 
-一行写完，逗号分隔，不要换行分块。
+上例用于用户明确要求无人无字的画面。一行写完，用逗号分隔。其他场景从 L0 取用，按具体画面追加词。

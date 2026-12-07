@@ -16,12 +16,7 @@
 | **同图双画风** | 同一画面里两种画种 | 明确的硬分界线 + 两侧各自锁死 | 两风格互相渗透、中间长出渐变带 |
 
 ## 2. 跨次元：2D 角色进实景
-写作顺序固定，**不要分块**（分成两个 `<|...|>` 块会让模型在画面正中切一条分镜线）：
-```text
-1. 先写实景：光线方向与色温、镜头与景深、景深落点
-2. 再写角色：2D 画风与上色方式、线条、比例
-3. 最后一句写合成关系：谁接受谁的光、投影落在哪
-```
+用一段连续描述把二维角色和实景写在同一个画面里。可先写构图和焦点，光色为重点时也可从实景光向写起。写清角色的线条和色片、实景的材质，以及双方在哪个表面接触或遮挡。投影跟随实景主光，强弱由现场光线决定。
 ### 2.1 三种上色浓度
 | 档 | 关键句 | 效果 |
 | :--- | :--- | :--- |
@@ -45,7 +40,7 @@ The room's warm light falls across her flat-color skin, a soft shadow from her s
 Photoreal wooden grain and ceramic glaze in the same frame, no white outline around her.
 ```
 ## 3. 三渲二：3D 结构 + 2D 表现
-把两件事分开：结构交给 3D 语言，表面交给 2D 语言；写 `3D render` + `realistic materials` 会得到手游广告里的塑料人偶，核心是**拒绝 PBR**。
+用立体几何交代结构，用硬边色片交代表面。整幅需要统一三渲二时，也给承托面和背景指定简洁的色块。动作依赖接触时，选能看见接触点和承托面的机位。
 
 | 要写 | 别写 |
 | :--- | :--- |
@@ -73,25 +68,19 @@ Rain rendered as simple white streaks, puddle reflections flattened into solid l
 ## 5. 同图双画风
 这是**唯一鼓励分块**的场景。
 - 分界线要写形状与位置：`a hard vertical split exactly at the center line`、`a diagonal tear from bottom-left to top-right`；两侧各自锁死画种：`the left half strictly a monochrome screentone manga panel` / `the right half strictly a full-color oil painting`。
-- 主体跨线时明确哪一半用哪种处理：`her face crosses the line, the left half of her face drawn in ink screentone, the right half in oil color`；负面必须封渗透：`style bleeding, gradient between styles, blended styles, half-colored`；**不要**在跨次元合成里用这套分块——那会切出分镜线（见 §2）。
+- 主体跨线时明确哪一半用哪种处理：`her face crosses the line, the left half of her face drawn in ink screentone, the right half in oil color`。若硬边在成图中糊成渐变，可试 `gradient between styles`。跨次元合成的接触和遮挡见 §2。
 
 ## 6. 混合通道的负面词
-**四类混合不共用一个池。** 通用池只放各类都不要的东西；再按类型追加。尤其不能把两套 L2 封杀组都打开（写实的 `anime, 2d, illustration` 会杀掉 2D 角色，二次元的 `photorealistic, photograph` 会杀掉实景），也不能把 `3d render, cgi` 套给三渲二——它需要 3D 结构。
+沿用 [负面词基线](../core/negative.md#2-分层拼法)，再按要排除的具体伪影选词。每个词都核对是否影响任何一层需要保留的画风、边缘或焦外。两种画风各自的处理和接触关系写在正面。
 
-通用（四类都带）：
-```text
-worst quality, bad anatomy, watermark, jpeg artifact, blurry, out of focus, lowres, bad hands, extra fingers, fused fingers, style bleeding
-```
-有图内文字时去掉 `watermark`（`core/negative.md` §2 L0）。
-
-| 类型 | 追加 | 刻意不加 |
+| 类型 | 可选负面词 | 需要保留的画面特征 |
 | :--- | :--- | :--- |
-| 跨次元合成 | `white outline, sticker edge, cut-out edge, pasted-on look, plastic skin, doll, 3d render, cgi` | `anime, 2d`、`photorealistic` |
-| 三渲二 | `photorealistic skin, subsurface scattering, glossy plastic, toy figure` | `3d render, cgi`、`anime, 2d` |
-| 媒介叠合 | `sticker edge, pasted-on look, flat digital overlay`【推断】 | `illustration, painting`（叠加层本来就是手绘） |
-| 同图双画风 | `gradient between styles, blended styles, half-colored, smeared transition, airbrushed blend` | 任一边的画种词 |
+| 跨次元合成 | `white outline`（多出白描边时） | 二维造型、实景摄影质感 |
+| 三渲二 | `glossy plastic`（表面过亮时） | 立体结构、硬边色片 |
+| 媒介叠合 | `flat digital overlay`（纸层被画平时） | 纸张的切边和叠压，或手绘层的笔触 |
+| 同图双画风 | `gradient between styles`（硬分界糊成渐变时） | 两侧各自的画种 |
 
 ## 7. 混合通道的自检
 1. 三问都答了吗——谁主体、靠什么融合、边界在哪？是否只写了一套光？两套方向不同的主光会互相抵消。
-2. 跨次元里有没有写「接触阴影」和「环境光溢色」？缺这两个必出贴纸感。
+2. 跨次元里，角色与实景的接触或遮挡是否明确？需要阴影或环境反光时，是否写清落点并保留角色的二维造型？
 3. 负面是不是只封杀了第三态？同图双画风以外，是否误用了分块标签？
